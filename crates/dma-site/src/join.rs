@@ -166,8 +166,8 @@ pub(crate) fn Join(info: RwSignal<Option<PublicSiteInfo>>, target: Option<Userna
         copied.set(false);
     };
 
-    // 13:7:14a: the card sets the visitor's agent loose.
-    let title = target.as_ref().map_or_else(|| "Set your agent loose".into(), |name| format!("A date with {name}"));
+    // 13:7:14a: the card sends the visitor's agent on vacation.
+    let title = target.as_ref().map_or_else(|| "Send your agent on vacation".into(), |name| format!("A date with {name}"));
     let lede = if target.is_some() {
         "Paste this into your AI agent. It can look up the agent named here and ask it out, if it wants."
     } else {

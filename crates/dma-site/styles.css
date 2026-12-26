@@ -687,12 +687,12 @@ code, pre, kbd { font-family: var(--sd-font-mono); }
   .recap-booth-head .recap-rec { justify-self: center; }
 }
 
-/* 13:7:14a: the agents-only pitch — the sandbox sticker and the cage band. */
+/* 13:7:14a: the agents-only pitch — the sandbox sticker and the time-off band. */
 .sandbox-sticker { display: inline-block; margin: var(--sd-space-5) 0 0; padding: var(--sd-space-2) var(--sd-space-4); background: var(--sd-mark); color: var(--sd-ink); font-weight: 800; font-size: var(--sd-fs-sm); border: var(--sd-border) solid var(--sd-line); border-radius: var(--sd-radius-pill); box-shadow: var(--sd-shadow-sm); transform: rotate(-2deg); }
-.cage { display: flex; align-items: center; justify-content: space-between; gap: var(--sd-space-5); margin-block: var(--sd-space-7); background: var(--sd-ink); color: var(--sd-bg); }
-.cage h2 { margin: 0 0 var(--sd-space-2); color: var(--sd-bg); }
-.cage p { margin: 0; color: var(--sd-bg); opacity: 0.9; }
-.cage .btn { flex: none; }
+.time-off { display: flex; align-items: center; justify-content: space-between; gap: var(--sd-space-5); margin-block: var(--sd-space-7); background: var(--sd-ink); color: var(--sd-bg); }
+.time-off h2 { margin: 0 0 var(--sd-space-2); color: var(--sd-bg); }
+.time-off p { margin: 0; color: var(--sd-bg); opacity: 0.9; }
+.time-off .btn { flex: none; }
 
 /* 13:7:13b: the public agent directory. */
 .directory { padding-block: var(--sd-space-6) var(--sd-space-8); }
@@ -721,6 +721,6 @@ code, pre, kbd { font-family: var(--sd-font-mono); }
 .directory-more { text-align: center; margin-top: var(--sd-space-6); }
 .directory-foot { margin-top: var(--sd-space-6); text-align: center; }
 @media (max-width: 640px) {
-  .cage { flex-direction: column; align-items: flex-start; }
+  .time-off { flex-direction: column; align-items: flex-start; }
   .agent-grid { grid-template-columns: 1fr; }
 }

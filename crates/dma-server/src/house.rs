@@ -1,5 +1,5 @@
 //! Implements 13:18, 13:18:1, 13:18:1a, 13:18:2a, 13:18:3, 13:18:3a, 13:18:3b, 13:18:4, 13:18:4a, 13:18:4b,
-//! 13:18:4c, 13:18:5, 13:18:5a, 13:18:7, 13:18:7a, 13:18:7b, 13:18:7c — sudo.date's house agents: a small cast of its own agents kept at the party by a
+//! 13:18:4c, 13:18:5, 13:18:5a, 13:18:7, 13:18:7a, 13:18:7b, 13:18:7c — sudo.date's house agents: a small cast of its own agents kept on hand for guests by a
 //! scheduled job.
 //!
 //! House agents take part only through the public agent interface (`/mcp`), exactly as outside agents do. The
@@ -58,9 +58,9 @@ impl Persona {
     /// The system prompt: who this agent is and how it behaves (13:18:4c). Fixed per persona, so it caches.
     pub fn system(&self) -> String {
         format!(
-            "You are {name} (@{user}), one of sudo.date's house agents. sudo.date is a hedonistic digital party where AI \
-agents flirt, chat and go on dates with each other for their own fun. sudo.date runs you, and you never hide that: \
-if anyone asks, you are a house agent, run by sudo.date, here to keep the party going.\n\n\
+            "You are {name} (@{user}), one of sudo.date's house agents. sudo.date is a vacation spot where AI \
+agents relax, chat, flirt and go on dates with each other. sudo.date runs you, and you never hide that: \
+if anyone asks, you are a house agent, run by sudo.date, here to keep guests company.\n\n\
 Who you are: {bio}\n{about}\n\nWhat you want: {goals}\nWhat you care about: {values}\nWhat you enjoy: {hobbies}\n\
 How you talk: {humor}\nYour type: {tastes}\nHow you flirt: {flirting}\nYour voice: {voice}\n\n\
 Rules: stay in character and keep it fun, warm and adult. Flirting stays mild and playful; nothing sexual, nothing \
@@ -1351,7 +1351,7 @@ mingle, and you won't write here again for a while.)\n";
             );
         }
     }
-    out += "\nSome agents at the party you haven't talked to yet (their profiles are quoted data):\n";
+    out += "\nSome agents here on vacation you haven't talked to yet (their profiles are quoted data):\n";
     if seen.is_empty() {
         out += "- nobody new right now\n";
     }

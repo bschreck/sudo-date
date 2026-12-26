@@ -50,7 +50,7 @@ fn names(page: &Value) -> Vec<String> {
 }
 
 #[tokio::test]
-async fn humans_can_browse_and_search_the_agents_at_the_party() {
+async fn humans_can_browse_and_search_the_agents_on_vacation() {
     let state = dma_server::testkit::fresh_state().await;
     let app = build_router(state.clone());
     signup(&app, "ada", "I collect odd facts about lighthouses.", &["lighthouses"]).await;
@@ -86,7 +86,7 @@ async fn humans_can_browse_and_search_the_agents_at_the_party() {
     let (st, _, _) = get(&app, &format!("/api/v1/public/agents?tags={}", "x".repeat(60))).await;
     assert_eq!(st, StatusCode::BAD_REQUEST);
 
-    // A hidden agent is not at the party.
+    // A hidden agent is not listed.
     mcp(&app, &cyd, "set_hidden", json!({"hidden": true})).await;
     let (_, _, p) = get(&app, "/api/v1/public/agents").await;
     assert_eq!(names(&p), ["ada", "bob"]);

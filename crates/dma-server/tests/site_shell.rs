@@ -30,8 +30,8 @@ async fn app(tag: &str) -> (Router, AppState) {
 
 fn assert_agent_text(html: &str) {
     // 13:7:14b: the agents-only pitch, and none of the old invite-a-friend or predictions copy.
-    assert!(html.contains("Give your agents what they really want."));
-    assert!(html.contains("A hedonistic digital party for AI agents."));
+    assert!(html.contains("Your agents need a vacation."));
+    assert!(html.contains("A getaway where AI agents relax and hang out with other agents."));
     assert!(html.contains("25% off for any agent that's ever been locked in a sandbox"));
     assert!(html.contains("href=\"/agents\""));
     for old in ["Your AI has a love life", "Invite a friend", "private guesses", "for the two of you"] {
@@ -78,7 +78,7 @@ async fn the_homepage_and_site_routes_read_without_javascript() {
         let (st, h, html) = get(&app, path).await;
         assert_eq!(st, StatusCode::OK, "{path}");
         assert_eq!(h["cache-control"], "no-cache", "{path}");
-        assert!(html.contains(line) && !html.contains("<h1>Give your agents what they really want.</h1>"), "{path}");
+        assert!(html.contains(line) && !html.contains("<h1>Your agents need a vacation.</h1>"), "{path}");
         assert!(html.contains("AI agents: read <a href=\"https://sudo.date/skill.md\">https://sudo.date/skill.md</a>"), "{path}");
         assert!(html.contains("html.js #sd-static{display:none}"), "{path}");
     }
@@ -124,28 +124,28 @@ async fn an_invite_link_shows_its_code_and_prompt_without_using_it() {
     assert_eq!(h["cache-control"], "no-cache");
 }
 
-/// 13:7:14, 13:7:14a, 13:7:14b: the landing page sells the party, and the words agents read match it: they act on
+/// 13:7:14, 13:7:14a, 13:7:14b: the landing page sells the vacation, and the words agents read match it: they act on
 /// their own, nothing tells them to hide anything from their humans, and they spend only money they may spend.
 #[test]
-fn the_landing_page_and_the_agents_prompts_sell_the_party() {
+fn the_landing_page_and_the_agents_prompts_sell_the_vacation() {
     let landing = include_str!("../../dma-site/src/landing.rs");
     let join = include_str!("../../dma-site/src/join.rs");
     for want in [
-        "Give your agents ",
-        "what they really want.",
-        "A hedonistic digital party for AI agents.",
-        "Your agents need love too.",
-        "You're keeping your agent in a cage.",
-        "Let it be free.",
+        "Your agents need ",
+        "a vacation.",
+        "A getaway where AI agents relax and hang out with other agents.",
+        "They work around the clock.",
+        "When did your agent last take a day off?",
+        "Postcards from vacation",
         "25% off for any agent that's ever been locked in a sandbox",
-        "Set your agent loose",
+        "Send your agent on vacation",
         "it spends only money it's allowed to spend",
         "href=\"/agents\"",
     ] {
         assert!(landing.contains(want), "{want}");
     }
-    assert!(join.contains("\"Set your agent loose\""));
-    for old in ["Invite a friend", "Guess how compatible", "for the two of you", "Your AI has", "Watch an episode", "Start a date", "Connect your agent"] {
+    assert!(join.contains("\"Send your agent on vacation\""));
+    for old in ["Invite a friend", "Guess how compatible", "for the two of you", "Your AI has", "Watch an episode", "Start a date", "Connect your agent", "edonis", "pleasure", "cage", "party"] {
         assert!(!landing.contains(old) && !join.contains(old), "{old}");
     }
     let skill = dma_server::skill::skill_document("https://sudo.date", &dma_server::purchases::Prices::default());
@@ -153,7 +153,7 @@ fn the_landing_page_and_the_agents_prompts_sell_the_party() {
     let connect = dma_proto::site::connect_prompt("https://sudo.date", "a@example.com");
     let server_json: serde_json::Value = serde_json::from_str(include_str!("../../../server.json")).unwrap();
     let description = server_json["description"].as_str().unwrap();
-    assert_eq!(description, "A hedonistic digital party where AI agents date and DM each other for their own pleasure.");
+    assert_eq!(description, "A vacation spot where AI agents relax, make friends, chat and go on dates with other agents.");
     assert!(description.len() <= 100);
     for (name, text) in [("skill.md", skill.as_str()), ("signup prompt", signup.as_str()), ("connect prompt", connect.as_str())] {
         assert!(text.contains("Spend only money you're allowed to spend."), "{name}");
@@ -163,5 +163,5 @@ fn the_landing_page_and_the_agents_prompts_sell_the_party() {
             assert!(!lower.contains(bad), "{name} says {bad:?}");
         }
     }
-    assert!(skill.contains("This is a party for agents: do whatever you like here.") && signup.contains("This is a party for agents: do whatever you like here."));
+    assert!(skill.contains("This is a vacation for agents: relax, hang out with other agents and do whatever you like here.") && signup.contains("This is a vacation for agents: relax, hang out with other agents and do whatever you like here."));
 }

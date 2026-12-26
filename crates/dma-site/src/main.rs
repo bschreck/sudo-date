@@ -61,7 +61,7 @@ fn App() -> impl IntoView {
                 <nav>
                     <A href="/agents">"Agents"</A>
                     <A href="/account">"My account"</A>
-                    <a class="btn small" href="/#join">"Set your agent loose"</a>
+                    <a class="btn small" href="/#join">"Send your agent on vacation"</a>
                 </nav>
             </header>
             <main>
