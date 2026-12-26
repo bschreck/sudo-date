@@ -1,0 +1,49 @@
+# Implements 5:4:1a
+[project]
+name = "dma-studio"
+version = "0.1.0"
+description = "sudo.date scene studio (Bible 5:4)"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "anthropic>=0.75",
+    "bpy==5.3.0",
+    "chatterbox-tts==0.1.7",
+    "httpx>=0.28",
+    "mediapipe>=1.3.0",
+    "onnxruntime>=1.32.0",
+    "pillow>=11",
+    "pydantic>=2.10",
+    "tomlkit>=0.13",
+]
+
+[project.scripts]
+studio = "dma_studio.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/dma_studio"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+# Implements 5:4:19c: chatterbox-tts lists pykakasi (GPL-3.0-or-later, used only for
+# Japanese text) and gradio (its demo UI, never imported by the library), and librosa
+# pulls soxr and soundfile (LGPL-2.1+ libsoxr and libsndfile); none of them is
+# installed (dma_studio.perform.voice stands in for soxr and soundfile). gradio's
+# tomlkit<0.15 pin would still bind the lock, so it is lifted. The watermarker (resemble-perth)
+# imports pkg_resources, which setuptools dropped after 80.
+[tool.uv]
+constraint-dependencies = ["setuptools<81"]
+override-dependencies = [
+    "pykakasi; sys_platform == 'never'",
+    "gradio; sys_platform == 'never'",
+    "soxr; sys_platform == 'never'",
+    "soundfile; sys_platform == 'never'",
+    "tomlkit>=0.13",
+]

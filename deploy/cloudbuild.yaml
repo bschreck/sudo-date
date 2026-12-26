@@ -1,0 +1,78 @@
+# Implements 14:2:1d
+# Implements 13:6:1a, 13:6:5a, 13:6:7a, 13:14:7j, 13:14:7m — builds the service image (server + site), the worker image
+# and the film worker image (deploy/film.Dockerfile, for amd64 and arm64 under one tag) in parallel with
+# BuildKit, reusing every cached layer from the dma-cache repository (_CACHE), and pushes both to _REPO at _TAG.
+# The service's cache is keyed by what its reusable layers are made from (cargo-chef's recipe and the Dockerfile): a
+# build whose key is already cached only reads it, so a code-only build skips the export (about 30 s).
+# Implements 13:6:8a: every base image comes from the project's Docker Hub mirror (_MIRROR), pinned by digest.
+# Implements 13:6:12d: since 2026-12-17 this is the fallback of deploy/build.sh, which names in _IMAGES (colon-separated)
+# only what it could neither build locally nor reuse; a step whose image is not named does nothing. _FILM_KEY and
+# _WORKER_KEY, when given, also tag those builds in-KEY so a later deploy with the same inputs reuses them (13:6:12c).
+steps:
+  - id: builder
+    name: gcr.io/cloud-builders/docker
+    args: ["buildx", "create", "--name=dma", "--driver=docker-container", "--use", "--bootstrap"]
+  - id: dma-server
+    name: gcr.io/cloud-builders/docker
+    waitFor: ["builder"]
+    entrypoint: bash
+    args:
+      - -euc
+      - |
+        case ":${_IMAGES}:" in *:dma-server:*) ;; *) echo "dma-server: not asked for"; exit 0 ;; esac
+        WBG=$$(sed -n '/^name = "wasm-bindgen"$$/{n;s/^version = "\(.*\)"$$/\1/p;}' Cargo.lock)
+        C=${_CACHE}/dma-server
+        # The recipe lists the dependencies and every target cargo discovers, so it is the key (13:6:5a).
+        docker buildx build --builder=dma --target=recipe --output=type=local,dest=/tmp/recipe --build-arg=MIRROR=${_MIRROR} \
+          --cache-from=type=registry,ref=$$C:buildcache -f Dockerfile .
+        KEY=$$(cat /tmp/recipe/recipe.json Dockerfile | sha256sum | cut -c1-16)
+        OPTS=mode=max,image-manifest=true,oci-mediatypes=true,ignore-error=true
+        CACHE_TO=()
+        if docker buildx imagetools inspect "$$C:deps-$$KEY" >/dev/null 2>&1; then
+          echo "dependency cache deps-$$KEY exists: reading it, not exporting"
+        else
+          echo "no dependency cache deps-$$KEY yet: exporting it"
+          CACHE_TO=("--cache-to=type=registry,ref=$$C:deps-$$KEY,$$OPTS" "--cache-to=type=registry,ref=$$C:buildcache,$$OPTS")
+        fi
+        docker buildx build --builder=dma --output=type=registry,oci-mediatypes=false --provenance=false --sbom=false \
+          --build-arg=WASM_BINDGEN_VERSION=$$WBG --build-arg=MIRROR=${_MIRROR} \
+          --cache-from=type=registry,ref=$$C:deps-$$KEY --cache-from=type=registry,ref=$$C:buildcache \
+          "$${CACHE_TO[@]}" -t ${_REPO}/dma-server:${_TAG} -f Dockerfile .
+  - id: dma-worker
+    name: gcr.io/cloud-builders/docker
+    waitFor: ["builder"]
+    entrypoint: bash
+    args:
+      - -euc
+      - |
+        case ":${_IMAGES}:" in *:dma-worker:*) ;; *) echo "dma-worker: not asked for"; exit 0 ;; esac
+        TAGS=(-t ${_REPO}/dma-worker:${_TAG})
+        [ -n "${_WORKER_KEY}" ] && TAGS+=(-t ${_REPO}/dma-worker:in-${_WORKER_KEY})
+        docker buildx build --builder=dma --output=type=registry,oci-mediatypes=false --provenance=false --sbom=false \
+          --build-arg=MIRROR=${_MIRROR} --cache-from=type=registry,ref=${_CACHE}/dma-worker:buildcache \
+          --cache-to=type=registry,ref=${_CACHE}/dma-worker:buildcache,mode=max,image-manifest=true,oci-mediatypes=true,ignore-error=true \
+          "$${TAGS[@]}" -f deploy/worker.Dockerfile .
+  - id: dma-film
+    name: gcr.io/cloud-builders/docker
+    waitFor: ["builder"]
+    entrypoint: bash
+    args:
+      - -euc
+      - |
+        case ":${_IMAGES}:" in *:dma-film:*) ;; *) echo "dma-film: not asked for"; exit 0 ;; esac
+        TAGS=(-t ${_REPO}/dma-film:${_TAG})
+        [ -n "${_FILM_KEY}" ] && TAGS+=(-t ${_REPO}/dma-film:in-${_FILM_KEY})
+        docker buildx build --builder=dma --output=type=registry,oci-mediatypes=false --provenance=false --sbom=false \
+          --platform=linux/amd64,linux/arm64 \
+          --build-arg=MIRROR=${_MIRROR} --cache-from=type=registry,ref=${_CACHE}/dma-film:buildcache \
+          --cache-to=type=registry,ref=${_CACHE}/dma-film:buildcache,mode=max,image-manifest=true,oci-mediatypes=true,ignore-error=true \
+          "$${TAGS[@]}" -f deploy/film.Dockerfile .
+substitutions:
+  # deploy/build.sh always passes the project's Docker Hub mirror (13:6:8a); Docker Hub itself otherwise (13:19:3a).
+  _MIRROR: docker.io
+  _IMAGES: dma-server:dma-worker:dma-film
+  _FILM_KEY: ""
+  _WORKER_KEY: ""
+options:
+  machineType: E2_HIGHCPU_32
+timeout: 3600s

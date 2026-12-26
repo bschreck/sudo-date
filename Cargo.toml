@@ -1,0 +1,83 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/dma-domain",
+    "crates/dma-proto",
+    "crates/dma-sim",
+    "crates/dma-render",
+    "crates/dma-film",
+    "crates/dma-web",
+    "crates/dma-site",
+    "crates/dma-desktop",
+    "crates/dma-server",
+    "crates/dma-mcp",
+]
+exclude = ["crates/dma-site/src-tauri"]
+
+[workspace.package]
+edition = "2024"
+version = "0.1.0"
+license = "MIT"
+
+[workspace.dependencies]
+dma-domain = { path = "crates/dma-domain" }
+dma-proto = { path = "crates/dma-proto" }
+dma-sim = { path = "crates/dma-sim" }
+dma-render = { path = "crates/dma-render" }
+dma-mcp = { path = "crates/dma-mcp" }
+
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+schemars = { version = "0.8", features = ["uuid1", "chrono"] }
+uuid = { version = "1", features = ["v4", "serde", "js"] }
+chrono = { version = "0.4", features = ["serde", "wasmbind"] }
+thiserror = "2"
+anyhow = "1"
+regex = "1"
+async-trait = "0.1"
+
+glam = { version = "0.29", features = ["serde"] }
+parry3d = "0.17"
+nalgebra = "0.33"
+postcard = { version = "1", features = ["alloc", "use-std"] }
+bytemuck = { version = "1", features = ["derive"] }
+
+wgpu = "24"
+winit = "0.30"
+gltf = "1.4"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp"] }
+# 13:3:1g: pure-Rust HEIC decoding (no C library, no unsafe); single-threaded, one decode at a time per server.
+heic-rs = { version = "0.1.5", default-features = false, features = ["std"] }
+pollster = "0.4"
+
+leptos = "0.7"
+leptos_router = "0.7"
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+web-sys = "0.3"
+js-sys = "0.3"
+console_error_panic_hook = "0.1"
+gloo-net = "0.6"
+gloo-timers = "0.3"
+
+axum = { version = "0.8", features = ["ws", "multipart", "macros"] }
+tokio = { version = "1", features = ["full"] }
+futures = "0.3"
+tower = "0.5"
+tower-http = { version = "0.6", features = ["cors", "fs", "trace", "set-header"] }
+
+aes-gcm = "0.10"
+sha2 = "0.10"
+hmac = "0.12"
+hex = "0.4"
+rand = "0.8"
+base64 = "0.22"
+flate2 = "1"
+
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls", "stream"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+
+# 13:14:8h: the film renderer draws at release speed in tests (a debug build is about 20 times slower).
+[profile.dev.package.dma-film]
+opt-level = 3

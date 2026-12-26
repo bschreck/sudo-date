@@ -1,0 +1,26 @@
+# Implements 13:6:5a — the build upload carries only what the Dockerfiles copy.
+/*
+!/Cargo.toml
+!/Cargo.lock
+!/server.json
+!/Dockerfile
+!/.dockerignore
+!/crates/
+!/deploy/
+!/studio/
+/studio/*
+!/studio/providers.toml
+!/studio/src/
+!/studio/dates/
+/studio/dates/*
+!/studio/dates/personas/
+target/
+dist/
+__pycache__/
+*.pyc
+*.log
+.env
+.DS_Store
+# Implements 14:1:1i
+!/play/
+/play/node_modules/

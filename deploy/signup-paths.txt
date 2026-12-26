@@ -1,0 +1,34 @@
+# Implements 13:13:10k — the sign-up areas: the ONE list of what counts as a sign-up change.
+# A deploy whose diff from the live commit touches any of these runs the pre-deploy sign-up E2E and the production
+# smoke; otherwise neither runs. One extended regular expression (grep -E) per line, matched against repo-relative
+# paths; blank lines and lines starting with # are ignored. Be generous: a false positive costs minutes, a false
+# negative ships a broken sign-up.
+
+# Onboarding, consent, the device flow, sign-in and auth (link, code, text, Google and Facebook), invites, referrals,
+# test accounts and the comp a test human gets, usernames picked at sign-up, the disposable-address check.
+^crates/dma-server/src/(onboarding|invites|referrals|oauth|auth|login_link|signup|phone|twilio|sso|crypto|test_accounts|comp|waitlist|usernames|moderation|free_first|contact|agents_only|strikes)\.rs$
+^crates/dma-server/src/disposable_domains\.txt$
+# skill.md, llms.txt, next_steps and the tool text the agent reads during sign-up.
+^crates/dma-server/src/skill\.rs$
+^crates/dma-mcp/
+^server\.json$
+# The router, middleware and start-up that wire every sign-up route, and the account and site pages they serve.
+^crates/dma-server/src/(lib|main|site|site_shell|account|sharing)\.rs$
+# Records sign-up writes and erases (logins, invites, test marks).
+^crates/dma-server/src/store/(records|schema|erase|mod|firestore)\.rs$
+# The wire types of sign-up and of the account page.
+^crates/dma-proto/src/(lib|onboarding|oauth|sso|phone|referral|site|mcp|profile|legal|lenient|directory)\.rs$
+# The site: account and claim pages (account.rs narrowed by signup-impact.py; its sign-in and onboarding in signin.rs), consent, device, sign-in, the #join section (join.rs), the API client and the shell
+# around them (landing.rs and main.rs narrowed by signup-impact.py, 13:13:10m); the
+# default-cast picker on the account page (13:7:3o) is a harness scenario too.
+^crates/dma-site/src/(account|signin|consent|device|sso|phone|api|landing|join|main|connected_apps|legal)\.rs$
+# The shell index.html is narrowed line by line by signup-impact.py (13:13:10m).
+^crates/dma-site/(index\.html|styles\.css|tokens\.css|Cargo\.toml)$
+^crates/dma-server/src/(default_cast|characters)\.rs$
+# How the service image is built.
+^Dockerfile$
+^Cargo\.lock$
+^crates/(dma-server|dma-site|dma-mcp|dma-proto)/Cargo\.toml$
+# The harness itself, and this rule.
+^deploy/signup-
+^deploy/signup_e2e/

@@ -1,0 +1,15 @@
+# Implements 13:7:1a — optional desktop shell for the companion site. Outside the workspace so the
+# server and site builds never need desktop libraries.
+[package]
+name = "dma-site-desktop"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+
+[workspace]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }

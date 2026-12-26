@@ -1,0 +1,68 @@
+[package]
+name = "dma-web"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+dma-domain.workspace = true
+dma-proto.workspace = true
+dma-sim.workspace = true
+dma-render.workspace = true
+anyhow.workspace = true
+base64.workspace = true
+futures.workspace = true
+postcard.workspace = true
+wgpu.workspace = true
+leptos = { workspace = true, features = ["csr"] }
+leptos_router.workspace = true
+wasm-bindgen.workspace = true
+wasm-bindgen-futures.workspace = true
+web-sys = { workspace = true, features = [
+    "AudioBuffer",
+    "AudioBufferSourceNode",
+    "AudioContext",
+    "AudioDestinationNode",
+    "AudioListener",
+    "AudioNode",
+    "AudioParam",
+    "AudioScheduledSourceNode",
+    "Blob",
+    "BlobPropertyBag",
+    "Clipboard",
+    "Document",
+    "DomRect",
+    "Element",
+    "File",
+    "FileList",
+    "FormData",
+    "GainNode",
+    "HtmlAnchorElement",
+    "HtmlCanvasElement",
+    "HtmlElement",
+    "HtmlInputElement",
+    "KeyboardEvent",
+    "Location",
+    "MouseEvent",
+    "Navigator",
+    "OscillatorNode",
+    "OscillatorType",
+    "PannerNode",
+    "PanningModelType",
+    "DistanceModelType",
+    "Performance",
+    "Url",
+    "WheelEvent",
+    "Window",
+] }
+js-sys.workspace = true
+console_error_panic_hook.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+gloo-net.workspace = true
+gloo-timers = { workspace = true, features = ["futures"] }
+uuid.workspace = true
+chrono.workspace = true

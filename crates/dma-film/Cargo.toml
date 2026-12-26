@@ -1,0 +1,31 @@
+[package]
+name = "dma-film"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "The date film renderer (Bible 13:14): the flat 2D date video in Rust."
+
+[[bin]]
+name = "dma-film"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+image.workspace = true
+rayon = "1.10"
+tar = "0.4"
+zstd = "0.13"
+freetype-rs = { version = "0.38", features = ["bundled"] }
+sha2.workspace = true
+rustfft = "6"
+base64.workspace = true
+ureq = { version = "3", default-features = false, features = ["rustls"] }
+dma-proto.workspace = true
+wgpu.workspace = true
+bytemuck.workspace = true
+pollster.workspace = true
+
+[dev-dependencies]
+toml = "1"

@@ -1,0 +1,18 @@
+[package]
+name = "dma-render"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+dma-domain.workspace = true
+dma-proto.workspace = true
+wgpu.workspace = true
+glam.workspace = true
+gltf.workspace = true
+bytemuck.workspace = true
+flate2.workspace = true
+image.workspace = true
+thiserror.workspace = true
+anyhow.workspace = true
+pollster.workspace = true

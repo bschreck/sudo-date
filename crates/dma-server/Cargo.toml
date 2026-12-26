@@ -1,0 +1,51 @@
+[package]
+name = "dma-server"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+dma-domain.workspace = true
+dma-proto.workspace = true
+dma-sim.workspace = true
+dma-mcp.workspace = true
+axum.workspace = true
+tokio.workspace = true
+futures.workspace = true
+tower.workspace = true
+tower-http.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+async-trait.workspace = true
+uuid.workspace = true
+chrono.workspace = true
+thiserror.workspace = true
+anyhow.workspace = true
+aes-gcm.workspace = true
+sha2.workspace = true
+hmac.workspace = true
+hex.workspace = true
+rand.workspace = true
+base64.workspace = true
+flate2.workspace = true
+gltf.workspace = true
+image.workspace = true
+heic-rs.workspace = true
+postcard.workspace = true
+reqwest = { workspace = true, features = ["multipart"] }
+firestore = "=0.67"
+rustls = { version = "0.23", default-features = false, features = ["aws_lc_rs", "std"] }
+# 13:7:8c: RS256 checks of Google ID tokens, with the same crypto library rustls already uses.
+aws-lc-rs = "1.19"
+tracing.workspace = true
+tracing-subscriber.workspace = true
+# 13:9:3a: measuring the length of voice recordings before cloning.
+symphonia = { version = "0.5", default-features = false, features = ["mp3", "wav", "pcm", "flac", "ogg", "vorbis", "isomp4", "aac"] }
+
+[dev-dependencies]
+tower = { workspace = true, features = ["util"] }
+tokio-tungstenite = "0.29"
+# 13:14:7k: the film worker against this server in tests/film.rs.
+dma-film = { path = "../dma-film" }
+tar = "0.4"
+zstd = "0.13"

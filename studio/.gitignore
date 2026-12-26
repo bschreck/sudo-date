@@ -1,0 +1,16 @@
+# Implements 5:4:3a, 5:4:8a
+.venv/
+.cache/
+__pycache__/
+*.pyc
+scenes/*/takes/*/cameras/
+scenes/*/scene.blend
+scenes/*/scene.blend1
+scenes/*/look/lookdev/*/*/*.blend
+scenes/*/look/lookdev/*/*/*.blend1
+scenes/*/look/lookdev/*/*/*.png
+scenes/*/look/lookdev/**/*.png
+# Implements 5:4:17e: motion clips of real people stay on this machine (never committed, never mirrored);
+# only stand-ins made from our own bakes are tracked.
+scenes/*/clips/*
+!scenes/*/clips/standin_*

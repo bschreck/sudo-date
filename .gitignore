@@ -1,0 +1,13 @@
+/target
+dist/
+*.log
+.env
+.DS_Store
+crates/dma-web/dist/
+# 13:13:10h: the sign-up harness output
+signup-e2e-out/
+__pycache__/
+# Implements 14:1:1i
+/play/node_modules/
+# 13:7:10d: Playwright for the browser check, installed by run.sh
+/deploy/watch_e2e/node_modules/

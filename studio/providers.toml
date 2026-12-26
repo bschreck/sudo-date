@@ -1,0 +1,82 @@
+# Provider and model ids for the studio (Bible 5:4:10b, 5:4:10c).
+# Swapping a model is a one-line change here. Prices are list prices checked 2026-12-05.
+
+[image]
+provider = "ideogram"
+model = "ideogram-v3"
+rendering_speed = "QUALITY"
+
+[ideogram]
+endpoints = { generate = "https://api.ideogram.ai/v1/ideogram-v3/generate", remix = "https://api.ideogram.ai/v1/ideogram-v3/remix", edit = "https://api.ideogram.ai/v1/ideogram-v3/edit" }
+gcp_project = "YOUR-GCP-PROJECT"
+secret = "ideogram-api-key"
+style_type = "GENERAL"
+style_type_character_ref = "FICTION"
+usd_per_image = { TURBO = 0.03, DEFAULT = 0.06, QUALITY = 0.09 }
+usd_per_image_character_ref = { TURBO = 0.10, DEFAULT = 0.15, QUALITY = 0.20 }
+
+[fal]
+queue = "https://queue.fal.run"
+gcp_project = "YOUR-GCP-PROJECT"
+secret = "fal-api-key"
+
+[mesh]  # the default tier; a prop's `mesh_tier` picks another (5:4:5c)
+provider = "fal"
+model = "fal-ai/hunyuan-3d/v3.1/pro/image-to-3d"
+usd_per_call = 0.525  # 0.375 base + 0.15 PBR; pro is the default for hero props (look/prop_tiers.jpg)
+[mesh.tiers.rapid]
+model = "fal-ai/hunyuan-3d/v3.1/rapid/image-to-3d"
+usd_per_call = 0.375
+[mesh.tiers.pro]
+model = "fal-ai/hunyuan-3d/v3.1/pro/image-to-3d"
+usd_per_call = 0.525  # 0.375 base + 0.15 PBR
+[mesh.tiers.meshy]
+model = "fal-ai/meshy/v6/image-to-3d"
+usd_per_call = 0.80
+target_polycount = 30000
+
+[character_mesh]  # image-to-3D with A-pose and auto-rig in one call (5:4:7a)
+provider = "fal"
+model = "fal-ai/meshy/v6/image-to-3d"
+usd_per_call = 0.80
+usd_rigging = 0.20  # not itemised on the model page; budgeted conservatively
+target_polycount = 30000
+
+[rig]
+provider = "fal"
+model = "fal-ai/meshy/rigging"
+usd_per_call = 0.20
+
+[world]
+provider = "fal"
+model = "fal-ai/hunyuan_world/image-to-world"
+usd_per_call = 0.30
+
+[cache_mirror]  # studio cache push|pull (5:4:3a); private, uniform access, public access prevented
+bucket = "YOUR-STUDIO-CACHE-BUCKET"
+project = "YOUR-GCP-PROJECT"
+
+[speech]  # dialogue audio -> ARKit face curves (5:4:15c, 5:4:15e, 5:4:15r); runs locally on the CPU, no key, no cost
+provider = "local"
+default = "v2.3"  # model option `studio speech` uses without --model: v2.3 (regression) or v3.0 (diffusion)
+model = "nvidia/Audio2Face-3D-v2.3-Mark"  # NVIDIA Open Model License; SDK reference MIT
+dir = ".cache/downloads/a2f_mark"
+model_v3 = "nvidia/Audio2Face-3D-v3.0"  # NVIDIA Open Model License; identity Mark; about 4x real time on an M2 CPU
+dir_v3 = ".cache/downloads/a2f_v3"
+usd_per_second = 0.0
+
+# [render_hosts.NAME]  # optional: a machine that renders a Cycles playblast's frames over ssh (5:4:17k)
+# ssh = "NAME"
+# python = "~/sudodate/studio/.venv/bin/python"
+# root = "~/dma_render"
+
+[elevenlabs]  # date voices (5:4:21c): ElevenLabs text-to-speech with character timestamps, the human's own key
+endpoint = "https://api.elevenlabs.io/v1/text-to-speech/{voice_id}/with-timestamps"
+model = "eleven_v3"
+dialogue_endpoint = "https://api.elevenlabs.io/v1/text-to-dialogue/with-timestamps"  # 5:4:21i
+dialogue_model = "eleven_v3"
+dialogue_max_chars = 1800  # ElevenLabs asks for at most about 2,000 characters a request
+gcp_project = "YOUR-GCP-PROJECT"
+secret = "eleven-labs-api-key"
+usd_per_1k_chars = 0.10  # estimate for the ledger and caps; the human's plan sets the real price
+usd_per_music_minute = 0.30  # estimate for the ledger and caps (Music needs a paid plan)

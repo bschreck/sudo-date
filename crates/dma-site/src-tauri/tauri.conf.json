@@ -1,0 +1,22 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "sudo.date",
+  "version": "0.1.0",
+  "identifier": "io.github.bschreck.sudodate",
+  "build": {
+    "frontendDist": "../dist",
+    "devUrl": "http://localhost:8080",
+    "beforeBuildCommand": "cd .. && trunk build --release"
+  },
+  "app": {
+    "windows": [
+      { "title": "sudo.date", "width": 1200, "height": 860, "minWidth": 380, "minHeight": 600 }
+    ],
+    "security": { "csp": null }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "icon": ["icons/icon.png"]
+  }
+}

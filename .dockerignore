@@ -1,0 +1,7 @@
+# Implements 13:6:5a — test, bench and example files never reach an image build, so adding one leaves cargo-chef's
+# recipe, the dependency cache key and the cached dependency layers unchanged.
+crates/*/tests
+crates/*/benches
+crates/*/examples
+# Implements 14:1:1i
+play/node_modules/

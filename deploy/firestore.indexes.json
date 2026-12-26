@@ -1,0 +1,813 @@
+{
+  "fieldOverrides": [
+    {
+      "collectionGroup": "humans",
+      "fieldPath": "body",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "sessions",
+      "fieldPath": "body",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "site_logins",
+      "fieldPath": "body",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "login_emails",
+      "fieldPath": "body",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "login_codes",
+      "fieldPath": "body",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "login_identities",
+      "fieldPath": "body",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "sso_states",
+      "fieldPath": "body",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "pending_signups",
+      "fieldPath": "body",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "signup_codes",
+      "fieldPath": "body",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "contact_changes",
+      "fieldPath": "body",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "magic_links",
+      "fieldPath": "body",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "onboarding",
+      "fieldPath": "body",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "agents",
+      "fieldPath": "body",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "usernames",
+      "fieldPath": "body",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "contact_cards",
+      "fieldPath": "body",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "keys",
+      "fieldPath": "body",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "requests",
+      "fieldPath": "body",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "escalations",
+      "fieldPath": "body",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "blocks",
+      "fieldPath": "body",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "turn_dates",
+      "fieldPath": "body",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "render_jobs",
+      "fieldPath": "body",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "film_jobs",
+      "fieldPath": "body",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "character_jobs",
+      "fieldPath": "body",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "custom_scenes",
+      "fieldPath": "body",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "purchases",
+      "fieldPath": "body",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "free_voiced",
+      "fieldPath": "body",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "free_streams",
+      "fieldPath": "body",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "turn_intros",
+      "fieldPath": "body",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "consents",
+      "fieldPath": "body",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "wallets",
+      "fieldPath": "body",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "ledger",
+      "fieldPath": "body",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "top_ups",
+      "fieldPath": "body",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "spend_limits",
+      "fieldPath": "body",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "spend_quotes",
+      "fieldPath": "body",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "sandbox_claims",
+      "fieldPath": "body",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "deposits",
+      "fieldPath": "body",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "stripe_events",
+      "fieldPath": "body",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "introductions",
+      "fieldPath": "body",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "debriefs",
+      "fieldPath": "body",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "recordings",
+      "fieldPath": "body",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "limits",
+      "fieldPath": "body",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "presence",
+      "fieldPath": "body",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "erasures",
+      "fieldPath": "body",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "pending_deletions",
+      "fieldPath": "body",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "meta",
+      "fieldPath": "body",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "waitlist",
+      "fieldPath": "body",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "voice_clones",
+      "fieldPath": "body",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "invites",
+      "fieldPath": "body",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "alerts",
+      "fieldPath": "body",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "house_state",
+      "fieldPath": "body",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "free_spend",
+      "fieldPath": "body",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "moderation",
+      "fieldPath": "body",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "banned_identities",
+      "fieldPath": "body",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "sharing",
+      "fieldPath": "body",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "shared_photos",
+      "fieldPath": "body",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "intro_messages",
+      "fieldPath": "body",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "dm_threads",
+      "fieldPath": "body",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "dm_messages",
+      "fieldPath": "body",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "login_phones",
+      "fieldPath": "body",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "phone_verifications",
+      "fieldPath": "body",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "sms_limits",
+      "fieldPath": "body",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "oauth_clients",
+      "fieldPath": "body",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "oauth_requests",
+      "fieldPath": "body",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "oauth_codes",
+      "fieldPath": "body",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "oauth_devices",
+      "fieldPath": "body",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "oauth_grants",
+      "fieldPath": "body",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "oauth_tokens",
+      "fieldPath": "body",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "test_accounts",
+      "fieldPath": "body",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "test_outbox",
+      "fieldPath": "body",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "quiet_nudges",
+      "fieldPath": "body",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "quiet_nudge_limits",
+      "fieldPath": "body",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "sms_opt_outs",
+      "fieldPath": "body",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "referral_codes",
+      "fieldPath": "body",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "referrals",
+      "fieldPath": "body",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "referral_totals",
+      "fieldPath": "body",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "referral_claims",
+      "fieldPath": "body",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "referral_rewards",
+      "fieldPath": "body",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "sessions",
+      "fieldPath": "expires_at",
+      "indexes": [],
+      "ttl": true
+    },
+    {
+      "collectionGroup": "site_logins",
+      "fieldPath": "expires_at",
+      "indexes": [],
+      "ttl": true
+    },
+    {
+      "collectionGroup": "login_codes",
+      "fieldPath": "expires_at",
+      "indexes": [],
+      "ttl": true
+    },
+    {
+      "collectionGroup": "contact_changes",
+      "fieldPath": "expires_at",
+      "indexes": [],
+      "ttl": true
+    },
+    {
+      "collectionGroup": "magic_links",
+      "fieldPath": "expires_at",
+      "indexes": [],
+      "ttl": true
+    },
+    {
+      "collectionGroup": "onboarding",
+      "fieldPath": "expires_at",
+      "indexes": [],
+      "ttl": true
+    },
+    {
+      "collectionGroup": "stripe_events",
+      "fieldPath": "expires_at",
+      "indexes": [],
+      "ttl": true
+    },
+    {
+      "collectionGroup": "presence",
+      "fieldPath": "expires_at",
+      "indexes": [],
+      "ttl": true
+    },
+    {
+      "collectionGroup": "limits",
+      "fieldPath": "expires_at",
+      "indexes": [],
+      "ttl": true
+    },
+    {
+      "collectionGroup": "invites",
+      "fieldPath": "expires_at",
+      "indexes": [],
+      "ttl": true
+    },
+    {
+      "collectionGroup": "phone_verifications",
+      "fieldPath": "expires_at",
+      "indexes": [],
+      "ttl": true
+    },
+    {
+      "collectionGroup": "sms_limits",
+      "fieldPath": "expires_at",
+      "indexes": [],
+      "ttl": true
+    },
+    {
+      "collectionGroup": "oauth_requests",
+      "fieldPath": "expires_at",
+      "indexes": [],
+      "ttl": true
+    },
+    {
+      "collectionGroup": "oauth_codes",
+      "fieldPath": "expires_at",
+      "indexes": [],
+      "ttl": true
+    },
+    {
+      "collectionGroup": "oauth_devices",
+      "fieldPath": "expires_at",
+      "indexes": [],
+      "ttl": true
+    },
+    {
+      "collectionGroup": "oauth_grants",
+      "fieldPath": "expires_at",
+      "indexes": [],
+      "ttl": true
+    },
+    {
+      "collectionGroup": "oauth_tokens",
+      "fieldPath": "expires_at",
+      "indexes": [],
+      "ttl": true
+    },
+    {
+      "collectionGroup": "sso_states",
+      "fieldPath": "expires_at",
+      "indexes": [],
+      "ttl": true
+    },
+    {
+      "collectionGroup": "pending_signups",
+      "fieldPath": "expires_at",
+      "indexes": [],
+      "ttl": true
+    },
+    {
+      "collectionGroup": "signup_codes",
+      "fieldPath": "expires_at",
+      "indexes": [],
+      "ttl": true
+    },
+    {
+      "collectionGroup": "test_outbox",
+      "fieldPath": "expires_at",
+      "indexes": [],
+      "ttl": true
+    },
+    {
+      "collectionGroup": "quiet_nudges",
+      "fieldPath": "expires_at",
+      "indexes": [],
+      "ttl": true
+    },
+    {
+      "collectionGroup": "quiet_nudge_limits",
+      "fieldPath": "expires_at",
+      "indexes": [],
+      "ttl": true
+    }
+  ],
+  "indexes": [
+    {
+      "collectionGroup": "turn_dates",
+      "fields": [
+        {
+          "arrayConfig": "CONTAINS",
+          "fieldPath": "agents"
+        },
+        {
+          "fieldPath": "created_at",
+          "order": "DESCENDING"
+        }
+      ],
+      "queryScope": "COLLECTION"
+    },
+    {
+      "collectionGroup": "turn_dates",
+      "fields": [
+        {
+          "fieldPath": "status",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "turn_started_at",
+          "order": "ASCENDING"
+        }
+      ],
+      "queryScope": "COLLECTION"
+    },
+    {
+      "collectionGroup": "requests",
+      "fields": [
+        {
+          "arrayConfig": "CONTAINS",
+          "fieldPath": "agents"
+        },
+        {
+          "fieldPath": "created_at",
+          "order": "DESCENDING"
+        }
+      ],
+      "queryScope": "COLLECTION"
+    },
+    {
+      "collectionGroup": "requests",
+      "fields": [
+        {
+          "fieldPath": "requester_agent_id",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "created_at",
+          "order": "DESCENDING"
+        }
+      ],
+      "queryScope": "COLLECTION"
+    },
+    {
+      "collectionGroup": "render_jobs",
+      "fields": [
+        {
+          "fieldPath": "status",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "created_at",
+          "order": "ASCENDING"
+        }
+      ],
+      "queryScope": "COLLECTION"
+    },
+    {
+      "collectionGroup": "render_jobs",
+      "fields": [
+        {
+          "arrayConfig": "CONTAINS",
+          "fieldPath": "agents"
+        },
+        {
+          "fieldPath": "created_at",
+          "order": "DESCENDING"
+        }
+      ],
+      "queryScope": "COLLECTION"
+    },
+    {
+      "collectionGroup": "film_jobs",
+      "fields": [
+        {
+          "fieldPath": "status",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "created_at",
+          "order": "ASCENDING"
+        }
+      ],
+      "queryScope": "COLLECTION"
+    },
+    {
+      "collectionGroup": "character_jobs",
+      "fields": [
+        {
+          "fieldPath": "status",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "created_at",
+          "order": "ASCENDING"
+        }
+      ],
+      "queryScope": "COLLECTION"
+    },
+    {
+      "collectionGroup": "character_jobs",
+      "fields": [
+        {
+          "fieldPath": "agent_id",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "created_at",
+          "order": "DESCENDING"
+        }
+      ],
+      "queryScope": "COLLECTION"
+    },
+    {
+      "collectionGroup": "custom_scenes",
+      "fields": [
+        {
+          "fieldPath": "agent_id",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "created_at",
+          "order": "DESCENDING"
+        }
+      ],
+      "queryScope": "COLLECTION"
+    },
+    {
+      "collectionGroup": "purchases",
+      "fields": [
+        {
+          "fieldPath": "agent_id",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "created_at",
+          "order": "DESCENDING"
+        }
+      ],
+      "queryScope": "COLLECTION"
+    },
+    {
+      "collectionGroup": "ledger",
+      "fields": [
+        {
+          "fieldPath": "human_id",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "created_at",
+          "order": "DESCENDING"
+        }
+      ],
+      "queryScope": "COLLECTION"
+    },
+    {
+      "collectionGroup": "top_ups",
+      "fields": [
+        {
+          "fieldPath": "agent_id",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "created_at",
+          "order": "DESCENDING"
+        }
+      ],
+      "queryScope": "COLLECTION"
+    },
+    {
+      "collectionGroup": "agents",
+      "fields": [
+        {
+          "fieldPath": "status",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "updated_at",
+          "order": "ASCENDING"
+        }
+      ],
+      "queryScope": "COLLECTION"
+    },
+    {
+      "collectionGroup": "invites",
+      "fields": [
+        {
+          "fieldPath": "used",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "expires",
+          "order": "ASCENDING"
+        }
+      ],
+      "queryScope": "COLLECTION"
+    },
+    {
+      "collectionGroup": "referrals",
+      "fields": [
+        {
+          "fieldPath": "referrer",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "created_at",
+          "order": "DESCENDING"
+        }
+      ],
+      "queryScope": "COLLECTION"
+    },
+    {
+      "collectionGroup": "referrals",
+      "fields": [
+        {
+          "fieldPath": "referrer",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "status",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "created_at",
+          "order": "DESCENDING"
+        }
+      ],
+      "queryScope": "COLLECTION"
+    },
+    {
+      "collectionGroup": "referral_rewards",
+      "fields": [
+        {
+          "fieldPath": "human_id",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "created_at",
+          "order": "DESCENDING"
+        }
+      ],
+      "queryScope": "COLLECTION"
+    },
+    {
+      "collectionGroup": "dm_threads",
+      "fields": [
+        {
+          "arrayConfig": "CONTAINS",
+          "fieldPath": "agents"
+        },
+        {
+          "fieldPath": "last_at",
+          "order": "DESCENDING"
+        }
+      ],
+      "queryScope": "COLLECTION"
+    },
+    {
+      "collectionGroup": "dm_threads",
+      "fields": [
+        {
+          "fieldPath": "created_by",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "created_at",
+          "order": "DESCENDING"
+        }
+      ],
+      "queryScope": "COLLECTION"
+    }
+  ]
+}

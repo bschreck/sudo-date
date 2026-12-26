@@ -1,0 +1,70 @@
+/* Implements 13:7:5, 13:7:5a, 14:2:1a — the one set of sudo.date design tokens (Root Café).
+   styles.css and the server's own pages (dma-server brand.rs embeds this file) use only these
+   values; emails inline them because mail clients ignore custom properties. */
+:root {
+  /* colour roles: never raw hexes in rules */
+  --sd-bg: #FBF3E6;
+  --sd-surface: #FFFAF2;
+  --sd-field: #FFFFFF;
+  --sd-ink: #2E211B;
+  --sd-muted: #6E5646;
+  --sd-line: #2E211B;
+  --sd-action: #B23F27;
+  --sd-on-action: #FFFFFF;
+  --sd-action-hover: #962F1B;
+  --sd-mark: #EBAA3C;
+  --sd-ok: #3B5E50;
+  --sd-ok-bg: #DCEFD9;
+  --sd-wait-bg: #FBE6B4;
+  --sd-bad-bg: #F8D6CC;
+  --sd-live: #3B8A4C;
+  --sd-sky: #DFE9EC;
+  --sd-tint: #FFF3D6;
+  --sd-focus: #2E211B;
+
+  /* type */
+  --sd-font-display: "Fredoka", system-ui, sans-serif;
+  --sd-font-body: "Nunito", system-ui, sans-serif;
+  --sd-font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --sd-fs-xs: 0.75rem;   /* 12 labels, legal */
+  --sd-fs-sm: 0.875rem;  /* 14 helper text, pills */
+  --sd-fs-md: 1rem;      /* 16 body (17 on landing) */
+  --sd-fs-lg: 1.125rem;  /* 18 lede, card titles */
+  --sd-fs-xl: 1.375rem;  /* 22 panel h2 */
+  --sd-fs-2xl: 1.75rem;  /* 28 section h2 */
+  --sd-fs-3xl: 2.25rem;  /* 36 account h1, intro page h1 */
+  --sd-fs-4xl: clamp(2.625rem, 5.4vw, 4.625rem); /* hero h1 */
+  --sd-lh-body: 1.55;
+  --sd-lh-display: 1.15;
+
+  /* shape */
+  --sd-border: 2.5px;
+  --sd-border-thin: 2px;
+  --sd-radius: 18px;
+  --sd-radius-sm: 12px;
+  --sd-radius-xs: 8px;
+  --sd-radius-pill: 999px;
+  --sd-shadow: 4px 4px 0 var(--sd-line);
+  --sd-shadow-sm: 3px 3px 0 var(--sd-line);
+  --sd-shadow-lg: 6px 6px 0 var(--sd-line);
+  --sd-shadow-press: 1px 1px 0 var(--sd-line);
+
+  /* spacing (4 px base) */
+  --sd-space-1: 4px;
+  --sd-space-2: 8px;
+  --sd-space-3: 12px;
+  --sd-space-4: 16px;
+  --sd-space-5: 24px;
+  --sd-space-6: 32px;
+  --sd-space-7: 48px;
+  --sd-space-8: 64px;
+  --sd-space-9: 96px;
+
+  /* layout */
+  --sd-content: min(1120px, 100% - 40px);
+  --sd-touch: 44px;
+
+  /* motion */
+  --sd-ease: cubic-bezier(.2, .8, .2, 1);
+  --sd-dur: 120ms;
+}
